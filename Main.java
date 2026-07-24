@@ -276,3 +276,45 @@ class QuRadar {
         System.out.println();
     }
 }
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        QuRadar radar = new QuRadar();
+
+        radar.observe(new Observation(
+                "ABC1234",
+                "24/07/2026",
+                CarType.PRIVATE,
+                94,
+                false));
+
+        radar.observe(new Observation(
+                "TRK555",
+                "24/07/2026",
+                CarType.TRUCK,
+                70,
+                true));
+
+        radar.observe(new Observation(
+                "BUS777",
+                "24/07/2026",
+                CarType.BUS,
+                55,
+                false));
+
+        radar.observe(new Observation(
+                "CAR999",
+                "24/07/2026",
+                CarType.PRIVATE,
+                75,
+                true));
+
+        System.out.println();
+
+        radar.getAllPossibleFines();
+
+        radar.getAllViolatedRules();
+    }
+}
